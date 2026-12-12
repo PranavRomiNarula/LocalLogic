@@ -1,0 +1,15 @@
+<!-- Simple custom SVG icon of a local train for the LocalLogic header -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Rounded red background square matching Western Railway red -->
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#b71c1c"/>
+  <!-- White train body -->
+  <rect x="18" y="14" width="28" height="30" rx="5" fill="#ffffff"/>
+  <!-- Blue front windshield (Central Railway accent colour) -->
+  <rect x="22" y="19" width="20" height="10" rx="2" fill="#1565c0"/>
+  <!-- Two train headlights -->
+  <circle cx="24" cy="37" r="2.5" fill="#b71c1c"/>
+  <circle cx="40" cy="37" r="2.5" fill="#b71c1c"/>
+  <!-- Simple track lines under the train -->
+  <line x1="20" y1="50" x2="15" y2="55" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="44" y1="50" x2="49" y2="55" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,294 @@
+/* Set clean box sizing and base font for the whole page */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Style the page background, default font, and readable text colour */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f8;
+  color: #1f2933;
+  line-height: 1.6;
+}
+
+/* Style the header with Western Railway red background and white text */
+header {
+  background-color: #b71c1c;
+  color: #ffffff;
+  border-bottom: 4px solid #1565c0;
+}
+
+/* Arrange the logo and navigation links in a flexible row */
+.nav-bar {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Keep the site logo icon and title side by side */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+/* Arrange navigation links horizontally with spacing */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Style header navigation links */
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+/* Underline navigation links when hovered */
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Center and pad the hero banner inside the header */
+.hero {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 36px;
+}
+
+/* Size the main heading inside the hero section */
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+/* Style the primary call-to-action link in the hero using the blue accent */
+.hero-btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 20px;
+  background-color: #1565c0;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+/* Darken the hero button slightly on hover */
+.hero-btn:hover {
+  background-color: #0d47a1;
+}
+
+/* Center the main page content and limit its maximum width */
+main {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* Style each content section as a clean white card with box-model spacing */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+/* Style section headings with Western Railway red and a bottom border */
+section h2 {
+  color: #b71c1c;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #f0f4f8;
+}
+
+/* Add spacing below paragraphs and lists */
+section p {
+  margin-bottom: 10px;
+}
+
+/* Indent bullet lists cleanly */
+section ul {
+  margin-left: 22px;
+  margin-bottom: 10px;
+}
+
+/* Add slight space between list items */
+section li {
+  margin-bottom: 6px;
+}
+
+/* Style standard text links with the Central Railway blue accent */
+a {
+  color: #1565c0;
+}
+
+/* Arrange the From and To input boxes side by side using Flexbox */
+.form-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+/* Let each input group grow equally on wide screens */
+.form-group {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* Style form labels as bold block elements */
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+/* Style text input boxes with padding and a clear border */
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #bcccdc;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+/* Group radio button options with spacing */
+.radio-group {
+  margin-bottom: 14px;
+}
+
+/* Style radio group titles */
+.radio-title {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Arrange radio labels nicely on one row and wrap on mobile */
+.radio-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Align radio buttons with their text */
+.radio-options label {
+  cursor: pointer;
+}
+
+/* Style the main Find my route button */
+#find-btn {
+  background-color: #b71c1c;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Darken the button when hovered */
+#find-btn:hover {
+  background-color: #8e0000;
+}
+
+/* Style the dynamic route result area */
+.result-box {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid #d9e2ec;
+  border-left: 6px solid #1565c0;
+  border-radius: 6px;
+  background-color: #f8fafc;
+}
+
+/* Red card theme for Western Line local trains */
+.card-red {
+  background-color: #ffebee;
+  border-color: #ef9a9a;
+  border-left-color: #b71c1c;
+}
+
+/* Teal card theme for AC local trains */
+.card-teal {
+  background-color: #e0f2f1;
+  border-color: #80cbc4;
+  border-left-color: #00796b;
+}
+
+/* Green card theme for Mumbai Metro Line 1 */
+.card-green {
+  background-color: #e8f5e9;
+  border-color: #a5d6a7;
+  border-left-color: #2e7d32;
+}
+
+/* Allow wide tables to scroll horizontally on small phone screens */
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+/* Style comparison and supported-lines tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+/* Style table header cells with the blue accent colour */
+th {
+  background-color: #1565c0;
+  color: #ffffff;
+  text-align: left;
+  padding: 10px;
+  border: 1px solid #d9e2ec;
+}
+
+/* Style regular table cells with padding and light borders */
+td {
+  padding: 10px;
+  border: 1px solid #d9e2ec;
+  vertical-align: top;
+}
+
+/* Style the page footer */
+footer {
+  background-color: #1f2933;
+  color: #ffffff;
+  text-align: center;
+  padding: 18px;
+  margin-top: 30px;
+  font-size: 0.9rem;
+}
+
+/* Keep footer link light and readable */
+footer a {
+  color: #90caf9;
+}
+
+/* Adjust spacing on small mobile screens */
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .card {
+    padding: 16px;
+  }
+}

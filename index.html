@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Set character encoding and mobile viewport for responsive design -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalLogic - Mumbai Train &amp; Metro Route Helper</title>
+
+  <!-- Link to the external CSS file for main page layout and theme -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Small internal CSS block to style SDG badges and the hero tagline -->
+  <style>
+    /* Style small pill badges for SDG numbers */
+    .sdg-badge {
+      display: inline-block;
+      background-color: #1565c0;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    /* Highlight the hero tagline clearly */
+    .hero-tagline {
+      font-size: 1.1rem;
+      color: #ffebee;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page header with anchor navigation bar and hero banner -->
+  <header id="top">
+    <div class="nav-bar">
+      <!-- Site icon image and brand name -->
+      <div class="brand">
+        <img src="train-icon.svg" alt="LocalLogic Mumbai train icon" width="40" height="40">
+        <span>LocalLogic</span>
+      </div>
+
+      <!-- Anchor links that jump to each section on this single page -->
+      <nav>
+        <a href="#why">Why it matters</a>
+        <a href="#finder">Route finder</a>
+        <a href="#lines">Lines &amp; stations</a>
+        <a href="#tips">Tips</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+
+    <!-- Hero section with project title, tagline, and button -->
+    <div class="hero">
+      <h1>LocalLogic</h1>
+      <p class="hero-tagline">Faster or cheaper? You decide, we route.</p>
+      <p>Simple route helper for Mumbai suburban local trains and operational Metro lines.</p>
+      <a href="#finder" class="hero-btn">Plan a Route</a>
+    </div>
+  </header>
+
+  <!-- Main content area holding all sections -->
+  <main>
+
+    <!-- Section 1: SDG explanation, bullet list, and UN SDG link -->
+    <section id="why" class="card">
+      <h2>Why it matters</h2>
+      <p>
+        Mumbai's local trains and metro carry millions of commuters every day.
+        Choosing the right public transport option helps people save time and money
+        while reducing traffic and air pollution.
+      </p>
+      <p>
+        This project supports <span class="sdg-badge">SDG 11</span> (Sustainable Cities and Communities)
+        and <span class="sdg-badge">SDG 13</span> (Climate Action) as primary goals, with
+        <span class="sdg-badge">SDG 9</span> (Industry, Innovation and Infrastructure) as a supporting goal.
+      </p>
+      <ul>
+        <li>Encourages using rail and metro instead of private cars or cabs (SDG 11 &amp; SDG 13).</li>
+        <li>Helps students and daily workers compare low-cost and fast rail choices easily.</li>
+        <li>Builds simple digital commuter tools around public transport infrastructure (SDG 9).</li>
+      </ul>
+      <p>
+        Learn more on the
+        <a href="https://sdgs.un.org/goals" target="_blank" rel="noopener noreferrer">United Nations Sustainable Development Goals (UN SDGs) page</a>.
+      </p>
+    </section>
+
+    <!-- Section 2: Interactive Route Finder form and result display box -->
+    <section id="finder" class="card">
+      <h2>Route finder</h2>
+      <!-- Inline CSS used here for a subtle helper text colour -->
+      <p style="color: #52606d; font-size: 0.95rem;">
+        Pick stations from the suggestions (stations shared across lines appear once in the list).
+      </p>
+
+      <!-- Route search form -->
+      <form id="route-form">
+        <!-- From and To station inputs sharing one datalist -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="from-station">From Station:</label>
+            <input type="text" id="from-station" list="station-list" placeholder="Type starting station...">
+          </div>
+          <div class="form-group">
+            <label for="to-station">To Station:</label>
+            <input type="text" id="to-station" list="station-list" placeholder="Type destination station...">
+          </div>
+        </div>
+
+        <!-- Shared datalist providing built-in HTML5 autocomplete suggestions (no duplicates) -->
+        <datalist id="station-list">
+          <!-- Western Line stations -->
+          <option value="Churchgate"></option>
+          <option value="Marine Lines"></option>
+          <option value="Charni Road"></option>
+          <option value="Grant Road"></option>
+          <option value="Mumbai Central"></option>
+          <option value="Mahalaxmi"></option>
+          <option value="Lower Parel"></option>
+          <option value="Prabhadevi"></option>
+          <option value="Dadar"></option>
+          <option value="Matunga Road"></option>
+          <option value="Mahim"></option>
+          <option value="Bandra"></option>
+          <option value="Khar Road"></option>
+          <option value="Santacruz"></option>
+          <option value="Vile Parle"></option>
+          <option value="Andheri"></option>
+          <option value="Jogeshwari"></option>
+          <option value="Ram Mandir"></option>
+          <option value="Goregaon"></option>
+          <option value="Malad"></option>
+          <option value="Kandivali"></option>
+          <option value="Borivali"></option>
+          <option value="Dahisar"></option>
+          <option value="Mira Road"></option>
+          <option value="Bhayandar"></option>
+          <option value="Naigaon"></option>
+          <option value="Vasai Road"></option>
+          <option value="Nalla Sopara"></option>
+          <option value="Virar"></option>
+
+          <!-- Central Main Line stations (CSMT to Kasara and Karjat/Khopoli) -->
+          <option value="CSMT"></option>
+          <option value="Masjid"></option>
+          <option value="Sandhurst Road"></option>
+          <option value="Byculla"></option>
+          <option value="Chinchpokli"></option>
+          <option value="Currey Road"></option>
+          <option value="Parel"></option>
+          <option value="Matunga"></option>
+          <option value="Sion"></option>
+          <option value="Kurla"></option>
+          <option value="Vidyavihar"></option>
+          <option value="Ghatkopar"></option>
+          <option value="Vikhroli"></option>
+          <option value="Kanjurmarg"></option>
+          <option value="Bhandup"></option>
+          <option value="Nahur"></option>
+          <option value="Mulund"></option>
+          <option value="Thane"></option>
+          <option value="Kalva"></option>
+          <option value="Mumbra"></option>
+          <option value="Diva"></option>
+          <option value="Kopar"></option>
+          <option value="Dombivli"></option>
+          <option value="Thakurli"></option>
+          <option value="Kalyan"></option>
+          <option value="Shahad"></option>
+          <option value="Ambivli"></option>
+          <option value="Titwala"></option>
+          <option value="Khadavli"></option>
+          <option value="Vasind"></option>
+          <option value="Asangaon"></option>
+          <option value="Atgaon"></option>
+          <option value="Thansit"></option>
+          <option value="Khardi"></option>
+          <option value="Umbermali"></option>
+          <option value="Kasara"></option>
+          <option value="Vithalwadi"></option>
+          <option value="Ulhasnagar"></option>
+          <option value="Ambarnath"></option>
+          <option value="Badlapur"></option>
+          <option value="Vangani"></option>
+          <option value="Shelu"></option>
+          <option value="Neral"></option>
+          <option value="Bhivpuri Road"></option>
+          <option value="Karjat"></option>
+          <option value="Palasdhari"></option>
+          <option value="Kelavli"></option>
+          <option value="Dolavli"></option>
+          <option value="Lowjee"></option>
+          <option value="Khopoli"></option>
+
+          <!-- Harbour Line unique stations -->
+          <option value="Dockyard Road"></option>
+          <option value="Reay Road"></option>
+          <option value="Cotton Green"></option>
+          <option value="Sewri"></option>
+          <option value="Wadala Road"></option>
+          <option value="Kings Circle"></option>
+          <option value="GTB Nagar"></option>
+          <option value="Chunabhatti"></option>
+          <option value="Tilak Nagar"></option>
+          <option value="Chembur"></option>
+          <option value="Govandi"></option>
+          <option value="Mankhurd"></option>
+          <option value="Vashi"></option>
+          <option value="Sanpada"></option>
+          <option value="Juinagar"></option>
+          <option value="Nerul"></option>
+          <option value="Seawoods-Darave"></option>
+          <option value="CBD Belapur"></option>
+          <option value="Kharghar"></option>
+          <option value="Mansarovar"></option>
+          <option value="Khandeshwar"></option>
+          <option value="Panvel"></option>
+
+          <!-- Trans-Harbour Line unique stations -->
+          <option value="Dighe"></option>
+          <option value="Airoli"></option>
+          <option value="Rabale"></option>
+          <option value="Ghansoli"></option>
+          <option value="Kopar Khairane"></option>
+          <option value="Turbhe"></option>
+
+          <!-- Nerul/Belapur to Kharkopar unique stations -->
+          <option value="Targhar"></option>
+          <option value="Bamandongri"></option>
+          <option value="Kharkopar"></option>
+
+          <!-- Mumbai Metro Line 1 unique stations -->
+          <option value="Versova"></option>
+          <option value="D.N. Nagar"></option>
+          <option value="Azad Nagar"></option>
+          <option value="Western Express Highway"></option>
+          <option value="Chakala (J.B. Nagar)"></option>
+          <option value="Airport Road"></option>
+          <option value="Marol Naka"></option>
+          <option value="Saki Naka"></option>
+          <option value="Asalpha"></option>
+          <option value="Jagruti Nagar"></option>
+
+          <!-- Mumbai Metro Line 2A stations -->
+          <option value="Dahisar East"></option>
+          <option value="Anand Nagar"></option>
+          <option value="Kandarpada"></option>
+          <option value="Mandapeshwar"></option>
+          <option value="Eksar"></option>
+          <option value="Borivali West"></option>
+          <option value="Shimpoli"></option>
+          <option value="Kandivali West"></option>
+          <option value="Dahanukarwadi"></option>
+          <option value="Valnai"></option>
+          <option value="Malad West"></option>
+          <option value="Lower Malad"></option>
+          <option value="Bangur Nagar"></option>
+          <option value="Goregaon West"></option>
+          <option value="Oshiwara"></option>
+          <option value="Lower Oshiwara"></option>
+          <option value="Andheri West"></option>
+
+          <!-- Mumbai Metro Line 7 unique stations -->
+          <option value="Ovaripada"></option>
+          <option value="Rashtriya Udyan"></option>
+          <option value="Devipada"></option>
+          <option value="Magathane"></option>
+          <option value="Poisar"></option>
+          <option value="Akurli"></option>
+          <option value="Kurar"></option>
+          <option value="Dindoshi"></option>
+          <option value="Aarey"></option>
+          <option value="Goregaon East"></option>
+          <option value="Jogeshwari East"></option>
+          <option value="Mogra"></option>
+          <option value="Gundavali"></option>
+
+          <!-- Mumbai Metro Line 3 (Aqua Line) unique stations -->
+          <option value="Cuffe Parade"></option>
+          <option value="Vidhan Bhavan"></option>
+          <option value="Hutatma Chowk"></option>
+          <option value="Kalbadevi"></option>
+          <option value="Girgaon"></option>
+          <option value="Science Museum"></option>
+          <option value="Acharya Atre Chowk"></option>
+          <option value="Worli"></option>
+          <option value="Siddhivinayak"></option>
+          <option value="Shitala Devi Mandir"></option>
+          <option value="Dharavi"></option>
+          <option value="BKC"></option>
+          <option value="Bandra Colony"></option>
+          <option value="CSMI Airport T1"></option>
+          <option value="Sahar Road"></option>
+          <option value="CSMI Airport T2"></option>
+          <option value="MIDC Andheri"></option>
+          <option value="SEEPZ"></option>
+          <option value="Aarey JVLR"></option>
+
+          <!-- Mumbai Metro Line 2B (Phase 1) unique stations -->
+          <option value="Mandale"></option>
+          <option value="Deonar"></option>
+          <option value="Shivaji Chowk"></option>
+          <option value="Diamond Garden"></option>
+
+          <!-- Mumbai Metro Line 9 (Phase 1) unique stations -->
+          <option value="Pandurang Wadi"></option>
+          <option value="Miragaon"></option>
+          <option value="Kashigaon"></option>
+        </datalist>
+
+        <!-- Radio buttons for choosing travel priority -->
+        <div class="radio-group">
+          <span class="radio-title">Your Priority:</span>
+          <div class="radio-options">
+            <label><input type="radio" id="pref-fastest" name="priority" value="fastest" checked> Fastest</label>
+            <label><input type="radio" id="pref-cheapest" name="priority" value="cheapest"> Cheapest</label>
+            <label><input type="radio" id="pref-balanced" name="priority" value="balanced"> Balanced</label>
+          </div>
+        </div>
+
+        <!-- Radio buttons for choosing Peak or Off-peak hours -->
+        <div class="radio-group">
+          <span class="radio-title">Travel Time:</span>
+          <div class="radio-options">
+            <label><input type="radio" id="time-peak" name="crowdTime" value="peak" checked> Peak</label>
+            <label><input type="radio" id="time-offpeak" name="crowdTime" value="offpeak"> Off-peak</label>
+          </div>
+        </div>
+
+        <!-- Button to trigger the JavaScript route recommendation -->
+        <button type="button" id="find-btn">Find my route</button>
+      </form>
+
+      <!-- Result box where JavaScript writes the route, fare, time, and comparison table -->
+      <div id="result-box" class="result-box">
+        <p>Select your stations and preferences above, then click <strong>Find my route</strong>.</p>
+      </div>
+    </section>
+
+    <!-- Section 3: Table of all supported suburban and operational metro lines -->
+    <section id="lines" class="card">
+      <h2>Supported lines and stations</h2>
+      <p>All currently operational suburban railway and Mumbai Metro lines listed below are loaded in the route finder.</p>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>Line</th>
+            <th>Route</th>
+            <th>Stations Covered (Official Order)</th>
+            <th>Status</th>
+          </tr>
+          <tr>
+            <td><strong>Western Line</strong></td>
+            <td>Churchgate to Virar</td>
+            <td>Churchgate, Marine Lines, Charni Road, Grant Road, Mumbai Central, Mahalaxmi, Lower Parel, Prabhadevi, Dadar, Matunga Road, Mahim, Bandra, Khar Road, Santacruz, Vile Parle, Andheri, Jogeshwari, Ram Mandir, Goregaon, Malad, Kandivali, Borivali, Dahisar, Mira Road, Bhayandar, Naigaon, Vasai Road, Nalla Sopara, Virar</td>
+            <td>Active</td>
+          </tr>
+          <tr>
+            <td><strong>Central Line (Main)</strong></td>
+            <td>CSMT to Kasara &amp; Karjat/Khopoli</td>
+            <td>CSMT, Masjid, Sandhurst Road, Byculla, Chinchpokli, Currey Road, Parel, Dadar, Matunga, Sion, Kurla, Vidyavihar, Ghatkopar, Vikhroli, Kanjurmarg, Bhandup, Nahur, Mulund, Thane, Kalva, Mumbra, Diva, Kopar, Dombivli, Thakurli, Kalyan; Kasara branch: Shahad, Ambivli, Titwala, Khadavli, Vasind, Asangaon, Atgaon, Thansit, Khardi, Umbermali, Kasara; Karjat/Khopoli branch: Vithalwadi, Ulhasnagar, Ambarnath, Badlapur, Vangani, Shelu, Neral, Bhivpuri Road, Karjat, Palasdhari, Kelavli, Dolavli, Lowjee, Khopoli</td>
+            <td>Active</td>
+          </tr>
+          <tr>
+            <td><strong>Harbour Line</strong></td>
+            <td>CSMT to Panvel &amp; Goregaon</td>
+            <td>CSMT, Masjid, Sandhurst Road, Dockyard Road, Reay Road, Cotton Green, Sewri, Wadala Road, GTB Nagar, Chunabhatti, Kurla, Tilak Nagar, Chembur, Govandi, Mankhurd, Vashi, Sanpada, Juinagar, Nerul, Seawoods-Darave, CBD Belapur, Kharghar, Mansarovar, Khandeshwar, Panvel; Goregaon branch from Wadala Road: Kings Circle, Mahim, Bandra, Khar Road, Santacruz, Vile Parle, Andheri, Jogeshwari, Ram Mandir, Goregaon</td>
+            <td>Active</td>
+          </tr>
+          <tr>
+            <td><strong>Trans-Harbour Line</strong></td>
+            <td>Thane to Vashi / Nerul / Panvel</td>
+            <td>Thane, Dighe, Airoli, Rabale, Ghansoli, Kopar Khairane, Turbhe, Sanpada, Vashi, Juinagar, Nerul, Seawoods-Darave, CBD Belapur, Kharghar, Mansarovar, Khandeshwar, Panvel</td>
+            <td>Active</td>
+          </tr>
+          <tr>
+            <td><strong>Nerul/Belapur - Kharkopar Line</strong></td>
+            <td>Nerul / CBD Belapur to Kharkopar</td>
+            <td>Nerul, CBD Belapur, Seawoods-Darave, Targhar, Bamandongri, Kharkopar</td>
+            <td>Active</td>
+          </tr>
+          <tr>
+            <td><strong>Mumbai Metro Line 1</strong></td>
+            <td>Versova to Ghatkopar</td>
+            <td>Versova, D.N. Nagar, Azad Nagar, Andheri, Western Express Highway, Chakala (J.B. Nagar), Airport Road, Marol Naka, Saki Naka, Asalpha, Jagruti Nagar, Ghatkopar</td>
+            <td>Active</td>
+          </tr>
+          <tr>
+            <td><strong>Mumbai Metro Line 2A</strong></td>
+            <td>Dahisar East to Andheri West</td>
+            <td>Dahisar East, Anand Nagar, Kandarpada, Mandapeshwar, Eksar, Borivali West, Shimpoli, Kandivali West, Dahanukarwadi, Valnai, Malad West, Lower Malad, Bangur Nagar, Goregaon West, Oshiwara, Lower Oshiwara, Andheri West</td>
+            <td>Active</td>
+          </tr>
+          <tr>
+            <td><strong>Mumbai Metro Line 7</strong></td>
+            <td>Dahisar East to Gundavali</td>
+            <td>Dahisar East, Ovaripada, Rashtriya Udyan, Devipada, Magathane, Poisar, Akurli, Kurar, Dindoshi, Aarey, Goregaon East, Jogeshwari East, Mogra, Gundavali</td>
+            <td>Active</td>
+          </tr>
+          <tr>
+            <td><strong>Mumbai Metro Line 3 (Aqua)</strong></td>
+            <td>Cuffe Parade to Aarey JVLR</td>
+            <td>Cuffe Parade, Vidhan Bhavan, Churchgate, Hutatma Chowk, CSMT, Kalbadevi, Girgaon, Grant Road, Mumbai Central, Mahalaxmi, Science Museum, Acharya Atre Chowk, Worli, Siddhivinayak, Dadar, Shitala Devi Mandir, Dharavi, BKC, Bandra Colony, Santacruz, CSMI Airport T1, Sahar Road, CSMI Airport T2, Marol Naka, MIDC Andheri, SEEPZ, Aarey JVLR</td>
+            <td>Active</td>
+          </tr>
+          <tr>
+            <td><strong>Mumbai Metro Line 2B (Phase 1)</strong></td>
+            <td>Mandale to Chembur</td>
+            <td>Mandale, Mankhurd, Deonar, Shivaji Chowk, Diamond Garden, Chembur</td>
+            <td>Active</td>
+          </tr>
+          <tr>
+            <td><strong>Mumbai Metro Line 9 (Phase 1)</strong></td>
+            <td>Dahisar East to Kashigaon</td>
+            <td>Dahisar East, Pandurang Wadi, Miragaon, Kashigaon</td>
+            <td>Active</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Practical commuter and crowd-avoidance tips -->
+    <section id="tips" class="card">
+      <h2>Tips for using public transport</h2>
+      <ul>
+        <li><strong>Avoid peak rush if flexible:</strong> Travelling during off-peak hours reduces crowding and makes boarding safer.</li>
+        <li><strong>Stand ready before your stop:</strong> Move toward the door one station early, especially at busy hubs like Dadar and Andheri.</li>
+        <li><strong>Let passengers get down first:</strong> Allow exiting commuters to clear the doorway before stepping inside.</li>
+        <li><strong>Use Fast vs Slow wisely:</strong> Fast locals save time on long trips, while Slow locals are easier to board for short hops.</li>
+        <li><strong>Keep digital or UTS tickets ready:</strong> Buying tickets in advance avoids long counter queues at peak hours.</li>
+      </ul>
+    </section>
+
+    <!-- Section 5: About the project, SDGs, ethics, sources, limitations, and credits -->
+    <section id="about" class="card">
+      <h2>About LocalLogic</h2>
+      <p>
+        <strong>SDGs:</strong> Primary focus on SDG 11 (Sustainable Cities) and SDG 13 (Climate Action),
+        with SDG 9 (Infrastructure &amp; Innovation) as a supporting goal.
+      </p>
+      <p>
+        <strong>Ethics &amp; Privacy:</strong> This website runs completely in your browser with no user accounts,
+        no tracking, no ads, and no copied maps or data from private apps.
+      </p>
+      <p>
+        <strong>Limitations:</strong> Only journeys with at most one line change are supported.
+        Trips needing two or more changes, buses, taxis, and live train running status are not included.
+      </p>
+
+      <!-- Inline CSS used to highlight the official data disclaimer -->
+      <p style="background-color: #fff8e1; padding: 8px 12px; border-left: 4px solid #f59e0b;">
+        <strong>Data Note:</strong> All times and fares shown are approximate placeholders.
+        Data checked on: <strong>2026-12-09</strong>.
+      </p>
+
+      <p><strong>Official Sources to Verify Fares &amp; Timetables:</strong></p>
+      <ul>
+        <li>Western Railway official site (<a href="https://wr.indianrailways.gov.in/" target="_blank" rel="noopener noreferrer">wr.indianrailways.gov.in</a>)</li>
+        <li>Central Railway official site (<a href="https://cr.indianrailways.gov.in/" target="_blank" rel="noopener noreferrer">cr.indianrailways.gov.in</a>)</li>
+        <li>Mumbai Metro One official site (<a href="https://www.reliancemumbaimetro.com/" target="_blank" rel="noopener noreferrer">reliancemumbaimetro.com</a>)</li>
+      </ul>
+
+      <p>
+         <strong>Team Credits:</strong> Pranav Narula (Roll No. 25, PRN 126BTCM1211) and
+         Yash Soni (Roll No. 24, PRN 126BTCM1060), SAKEC.
+         Web Technology Lab - SDG Micro Project.
+       </p>
+    </section>
+
+  </main>
+
+  <!-- Simple footer with project name and back-to-top anchor link -->
+  <footer>
+    <p>LocalLogic | "Faster or cheaper? You decide, we route." | <a href="#top">Back to top</a></p>
+  </footer>
+
+  <!-- Link to the external JavaScript file at the bottom so HTML elements load first -->
+  <script src="script.js"></script>
+</body>
+</html>
